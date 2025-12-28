@@ -6,4 +6,5 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  output: 'standalone', // Required for Docker deployment
 };
