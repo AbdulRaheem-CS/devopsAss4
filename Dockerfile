@@ -20,6 +20,8 @@ COPY . .
 # Set environment variable to disable telemetry during build
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV ESLINT_NO_DEV_ERRORS=true
+# Provide dummy MongoDB URI for build-time (not actually used during static build)
+ENV MONGODB_URI=mongodb+srv://getaiiq:<getaiiq>@getaiiq.c1q7q9v.mongodb.net/
 
 # Build the Next.js app
 RUN npm run build
@@ -43,8 +45,10 @@ RUN chown nextjs:nodejs .next
 
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Copy standalone if it exists, or copy full .next and node_modules
+COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
 
 USER nextjs
 
@@ -53,5 +57,5 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Run the Next.js app
-CMD ["node", "server.js"]
+# Run the Next.js app using npm start (works without standalone)
+CMD ["npm", "start"]
