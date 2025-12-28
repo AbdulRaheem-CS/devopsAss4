@@ -21,7 +21,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV ESLINT_NO_DEV_ERRORS=true
 # Provide dummy MongoDB URI for build-time (not actually used during static build)
-ENV MONGODB_URI=mongodb+srv://getaiiq:<getaiiq>@getaiiq.c1q7q9v.mongodb.net/
+ENV MONGODB_URI=mongodb+srv://getaiiq:getaiiq@getaiiq.c1q7q9v.mongodb.net/
 
 # Build the Next.js app
 RUN npm run build
